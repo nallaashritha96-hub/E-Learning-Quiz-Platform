@@ -1,171 +1,233 @@
 # E-Learning Quiz Platform
 
-## 1. Project Description
+A MERN-stack web application that provides an interactive online learning and quiz experience. Students can explore courses, attempt multiple-choice quizzes, view their scores, and track their previous quiz performance. Administrators can manage courses, create quizzes, and monitor student results.
 
-The E-Learning Quiz Platform is a web-based application developed using the MERN stack. It provides an online environment where students can access courses, attempt quizzes, submit answers, and view their scores. Administrators can manage courses and quizzes and monitor student results.
-
-## 2. Features and Functionality
+## Features
 
 ### Student
 - Student registration and login.
-- View available courses.
-- Access quizzes for different courses.
+- Browse and explore available courses.
+- View quizzes for available courses.
 - Attempt multiple-choice quizzes.
 - Submit quiz answers.
-- View quiz scores and results.
+- Automatic score calculation.
+- View scores and correct answers.
+- Track previous quiz results.
 
 ### Admin
-- Admin login.
+- Secure admin login.
 - Admin dashboard.
-- Manage courses and quizzes.
+- Add and manage courses.
+- Create quizzes for available courses.
+- Add questions with four multiple-choice options.
+- Set correct answers.
 - View student quiz results.
 
-## 3. Technologies Used
+## Project Constraints
+- Maximum of 10 students.
+- Maximum of 3 courses.
+- Four options for each question.
+- Automatic score calculation.
+- Lessons and video content are not included.
+
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | MongoDB | Database |
 | Express.js | Backend framework |
 | React.js | Frontend library |
-| Node.js | Backend runtime |
-| Mongoose | MongoDB integration |
-| Vite | Frontend development and build tool |
-| Axios | API communication |
-| React Router DOM | Frontend routing |
+| Node.js | Server-side runtime |
+| JavaScript | Application logic |
+| CSS | Styling |
+| Vite | Frontend development server |
 | JWT | Authentication |
-| bcryptjs | Password hashing |
+| Bcryptjs | Password hashing |
+| Mongoose | MongoDB object modeling |
 
-## 4. Project Architecture
-
-The application follows the MERN stack architecture.
+## Project Architecture
 
 ```text
-E-Learning Quiz Platform
+E-Learning Quiz Platform/
+│
+├── backend/
+│   ├── data/
+│   │   └── quizData.js
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── createAdmin.js
+│   ├── seedQuizzes.js
+│   ├── server.js
+│   └── package.json
 │
 ├── frontend/
 │   ├── src/
 │   │   ├── pages/
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── Courses.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Quiz.jsx
+│   │   │   └── Results.jsx
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   ├── api.js
 │   │   └── index.jsx
 │   └── package.json
 │
-├── backend/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── data/
-│   ├── server.js
-│   ├── createAdmin.js
-│   └── package.json
-│
+├── screenshots/
 ├── .gitignore
 └── README.md
 ```
 
-### Backend API Routes
+## Database
 
-| Route | Purpose |
-|---|---|
-| `/api/auth` | Authentication |
-| `/api/courses` | Course management |
-| `/api/quizzes` | Quiz management |
+**Database Name:** `elearning_quiz`
 
-The React frontend communicates with the Express backend using Axios. The backend uses Mongoose to interact with MongoDB.
+MongoDB is used to store user accounts, courses, quizzes, questions, and student quiz results.
 
-## 5. Installation and Setup
+## Installation and Setup
 
 ### Prerequisites
 - Node.js and npm
 - MongoDB
 - Git
 
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/nallaashritha96-hub/E-Learning-Quiz-Platform.git
 cd E-Learning-Quiz-Platform
 ```
 
-### Step 2: Configure Backend
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder:
+Create a `.env` file inside the `backend` folder:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_admin_password
+ADMIN_NAME=Administrator
 ```
 
-Replace the placeholder values with your own configuration.
+Replace the example values with your own credentials. Never upload the actual `.env` file to GitHub.
 
-### Step 3: Start Backend
+Create or update the admin account:
+
+```bash
+npm run create-admin
+```
+
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-The backend runs on:
+Backend URL: http://localhost:5000
 
-`http://localhost:5000`
+### 3. Frontend Setup
 
-### Step 4: Configure Frontend
-
-Open another terminal:
+Open another terminal in the project folder:
 
 ```bash
 cd frontend
 npm install
-```
-
-### Step 5: Start Frontend
-
-```bash
 npm run dev
 ```
 
-The frontend runs on:
+Frontend URL: http://localhost:5173
 
-`http://localhost:5173`
+## How to Use
 
-## 6. Testing
+### Student Workflow
+1. Register a student account.
+2. Login to the application.
+3. Explore available courses.
+4. Select a course and view its quizzes.
+5. Attempt a quiz.
+6. Submit answers.
+7. View the score and correct answers.
+8. Check previous quiz results.
 
-The following application workflows were tested:
+### Admin Workflow
+1. Login using admin credentials.
+2. Open the admin dashboard.
+3. Manage available courses.
+4. Create quizzes and add questions.
+5. Set correct answers.
+6. View student quiz results.
+
+## Testing
+
+The following workflows have been tested:
 
 - Student registration and login.
-- Viewing available courses.
-- Accessing course quizzes.
-- Attempting and submitting quizzes.
-- Displaying quiz scores.
-- Saving submitted results in MongoDB.
-- Viewing student results through the Admin Dashboard.
+- Admin login.
+- Course listing and browsing.
+- Quiz availability.
+- Quiz attempt and submission.
+- Automatic score calculation.
+- Saving quiz results in MongoDB.
+- Displaying student results in the admin dashboard.
 
-## 7. Screenshots and Demo
+## Screenshots
 
-Application screenshots will be added here.
+### 1. Student Dashboard
+![Student Dashboard](screenshots/Studen%20dashboard.png)
 
-## 8. AI Development Experience – Code0
+### 2. Explore Courses
+![Explore Courses](screenshots/Explore%20courses.png)
 
-Code0, an AI development tool available as a VS Code extension, is intended to support code understanding, development assistance, and debugging.
+### 3. Admin Dashboard
+![Admin Dashboard](screenshots/Admindashboard.png)
 
-The following section will document the actual Code0 activities performed during this project.
+### 4. Create Quiz
+![Create Quiz](screenshots/Create%20quiz.png)
 
-### Code0 Activities
+### 5. Attempting Quiz
+![Attempting Quiz](screenshots/attempting%20quiz.png)
 
-Activities performed, AI assistance received, independent verification, and final outcomes will be documented here after completing the respective tasks.
+### 6. Quiz Result
+![Quiz Result](screenshots/quiz%20result.png)
 
-## 9. Known Limitations
+### 7. Student Results
+![Student Results](screenshots/Studen%20result.png)
 
-- The application currently uses a local development configuration.
-- The frontend CORS origin is configured for `http://localhost:5173`.
-- A production deployment configuration is not included.
+### 8. Manage Courses
+![Manage Courses](screenshots/Manage%20and%20courses.png)
 
-## 10. GitHub Repository
+### 9. Additional Screenshot
+![Application Screenshot](screenshots/screenshot1.png)
 
-[ E-Learning Quiz Platform – GitHub Repository](https://github.com/nallaashritha96-hub/E-Learning-Quiz-Platform)
+## AI Development Experience – Code0
+
+The Code0 VS Code extension was installed and explored during project development.
+
+The actual Code0-assisted development activities, prompts, independent verification, and outcomes will be documented here after completing those activities.
+
+## Future Improvements
+
+- Deploy the application online.
+- Add more courses and quizzes.
+- Improve the user interface.
+- Add detailed student performance analytics.
+- Introduce additional quiz management features.
+
+## GitHub Repository
+
+https://github.com/nallaashritha96-hub/E-Learning-Quiz-Platform
+
+## Author
+
+Developed as a MERN-stack E-Learning Quiz Platform project.
