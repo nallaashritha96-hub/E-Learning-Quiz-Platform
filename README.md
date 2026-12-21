@@ -212,9 +212,125 @@ The following workflows have been tested:
 
 ## AI Development Experience – Code0
 
-The Code0 VS Code extension was installed and explored during project development.
+The Code0 VS Code extension was used to analyze and understand the E-Learning Quiz Platform. Five analysis activities were performed to understand the project architecture, frontend, backend, database, authentication, and quiz workflows.
 
-The actual Code0-assisted development activities, prompts, independent verification, and outcomes will be documented here after completing those activities.
+### Activity 1: Project Architecture and Folder Structure
+
+**Objective:** Understand the overall MERN stack architecture and project organization.
+
+- Identified the frontend and backend responsibilities.
+- Reviewed the React application structure.
+- Reviewed Express routes, MongoDB models, and middleware.
+- Understood how frontend requests communicate with backend APIs.
+- Traced the request flow from the frontend to MongoDB and back.
+
+**Request flow:**
+
+Frontend → Express Server → Middleware → API Routes → Mongoose Models → MongoDB → JSON Response → Frontend.
+
+### Activity 2: React Frontend Analysis
+
+**Objective:** Understand how the React frontend works.
+
+Reviewed the following:
+- Login and registration pages.
+- Student dashboard and admin dashboard.
+- Course browsing and enrollment.
+- Quiz participation and result pages.
+- React Router navigation.
+- Axios API integration.
+- Authentication token handling using local storage.
+
+Important frontend files include:
+- `App.jsx`
+- `api.js`
+- `Login.jsx`
+- `Register.jsx`
+- `Courses.jsx`
+- `Quiz.jsx`
+- `Results.jsx`
+
+### Activity 3: Node.js and Express.js Backend Analysis
+
+**Objective:** Understand backend configuration and API request handling.
+
+Reviewed:
+- Express server configuration in `server.js`.
+- Authentication routes.
+- Course management routes.
+- Quiz management and submission routes.
+- Authentication middleware.
+- MongoDB connection.
+- Request validation and error handling.
+
+**Backend request flow:**
+
+HTTP Request → Express Middleware → API Route → Authentication and Authorization → Database Operation → JSON Response.
+
+### Activity 4: MongoDB Database Analysis
+
+**Objective:** Understand database structure, relationships, and operations.
+
+Reviewed the following MongoDB models:
+
+| Model | Purpose |
+|---|---|
+| User | Stores student and admin account details. |
+| Course | Stores available course information. |
+| Quiz | Stores quiz details and questions. |
+| Result | Stores student quiz scores and submitted answers. |
+
+Also analyzed:
+- MongoDB ObjectId references.
+- Relationships between users, courses, quizzes, and results.
+- Mongoose schemas and validations.
+- Database operations such as creating, retrieving, and updating records.
+
+### Activity 5: Authentication and Quiz Workflow Analysis
+
+**Objective:** Understand student and admin authentication and the complete quiz workflow.
+
+**Authentication:**
+- Student registration and login.
+- Admin login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected routes and role-based access.
+
+**Student workflow:**
+1. Register and log in.
+2. Browse available courses.
+3. Enroll in a course.
+4. View available quizzes.
+5. Attempt a quiz and submit answers.
+6. View the score and correct answers.
+7. Review previous quiz results.
+
+**Admin workflow:**
+1. Log in as an administrator.
+2. Add and manage courses.
+3. Manage quizzes.
+4. View student results.
+
+### Additional Findings and Limitations
+
+The analysis identified areas that could be improved:
+
+- Quiz timer enforcement should be handled on the server, not only in the browser.
+- Repeated quiz submissions may create multiple result records.
+- Student registration and course limits may need stronger protection against simultaneous requests.
+- Deleting courses should also account for related quizzes and enrollment references.
+- Invalid IDs and missing records should have consistent error handling.
+- Expired JWT tokens should be handled consistently in the frontend.
+- Input validation could be strengthened.
+- Login rate limiting could help prevent repeated unauthorized attempts.
+- Automated tests could be added to improve reliability.
+
+**Note:** These are findings and improvement suggestions from the analysis. They should not be considered fixed unless the corresponding code changes have been implemented and tested.
+
+### Conclusion
+
+Code0 was used as an analysis assistant to understand the architecture, frontend, backend, database, authentication, and quiz workflows of the E-Learning Quiz Platform. These activities helped improve understanding of the MERN stack implementation and identify possible improvements.
 
 ## Future Improvements
 
