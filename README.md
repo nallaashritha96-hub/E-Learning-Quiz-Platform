@@ -228,6 +228,10 @@ The actual Code0-assisted development activities, prompts, independent verificat
 
 https://github.com/nallaashritha96-hub/E-Learning-Quiz-Platform
 
+## Video Demo
+
+https://drive.google.com/file/d/1bIClFjrAxLvRM6VTCk2nl1hZilDeGEUg/view?usp=sharing
+
 ## Author
 
 Developed as a MERN-stack E-Learning Quiz Platform project.
